@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFFFB347),
+          seedColor: const Color(0xFF5B8E7D),
           brightness: Brightness.light,
         ),
         textTheme: const TextTheme(
@@ -70,9 +70,9 @@ class _DicePageState extends State<DicePage> {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: <Color>[
-              Color(0xFFFFE0B2),
-              Color(0xFFFFF3E0),
-              Color(0xFFFFCC80),
+              Color(0xFFD8F3DC),
+              Color(0xFFB7E4C7),
+              Color(0xFF95D5B2),
             ],
           ),
         ),

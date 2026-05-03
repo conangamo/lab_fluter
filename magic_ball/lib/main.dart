@@ -15,7 +15,7 @@ class MagicBallApp extends StatelessWidget {
       title: 'Magic 8 Ball',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0F766E)),
         useMaterial3: true,
       ),
       home: const MagicBallScreen(),
@@ -43,11 +43,25 @@ class _MagicBallScreenState extends State<MagicBallScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Magic 8 Ball'), centerTitle: true),
-      body: Center(
-        child: TextButton(
-          onPressed: _changeBallImage,
-          child: Image.asset('assets/images/ball$_ballNumber.png'),
+      appBar: AppBar(
+        title: const Text('Magic 8 Ball'),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF115E59),
+        foregroundColor: Colors.white,
+      ),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFFCCFBF1), Color(0xFF99F6E4), Color(0xFF5EEAD4)],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
+        child: Center(
+          child: TextButton(
+            onPressed: _changeBallImage,
+            child: Image.asset('assets/images/ball$_ballNumber.png'),
+          ),
         ),
       ),
     );

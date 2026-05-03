@@ -48,45 +48,45 @@ const int endingCheckNodeId = -1;
 const int lostNodeId = -2;
 
 const EndingResult lostEnding = EndingResult(
-  title: 'Ending 4 - Mất Nhau',
+  title: 'Ending 4 - Dừng giữa đường',
   story:
-      'Không còn tương tác gì nữa. Cuộc gặp nhau mùa hè trở thành điều chưa từng được nói thành lời.',
+      'Nhóm tan rã trước khi demo. Mỗi người quay lại việc riêng và dự án chỉ còn trong ghi chú.',
   backgroundAsset: 'assets/backgrounds/lost.svg',
 );
 
 const Map<int, StoryNode> storyNodes = {
   0: StoryNode(
     id: 0,
-    title: 'Node 0 - Gặp Lại',
-    story: 'Alice làm rơi sách. Bạn giúp nhặt lên cho cô ấy.',
-    dialogue: '"Ơ... cảm ơn. Nhưng mà... tôi tự làm được mà!" 😳',
+    title: 'Node 0 - Khởi động',
+    story: 'Bạn và Linh được ghép chung nhóm cho bài tập app đa nền tảng.',
+    dialogue: '"Mình lo UI, bạn thử lo logic được không?"',
     mood: 'tsun',
     backgroundAsset: 'assets/backgrounds/summer_intro.svg',
     choices: [
       StoryChoice(
-        text: 'Ừ, nhìn cũng không giống tự làm được lắm',
+        text: 'Ok, mình lập task board ngay',
         affectionDelta: 1,
         courageDelta: 1,
         nextNodeId: 1,
       ),
-      StoryChoice(text: 'Không có gì đâu', affectionDelta: 1, nextNodeId: 1),
+      StoryChoice(text: 'Làm gì cũng được, tùy bạn', affectionDelta: 1, nextNodeId: 1),
     ],
   ),
   1: StoryNode(
     id: 1,
-    title: 'Node 1 - Bắt Đầu Trò Chuyện',
-    story: 'Sau lần gặp đó, bạn và Alice bắt đầu nói chuyện nhiều hơn.',
-    dialogue: '"Tôi không quan tâm đâu... chỉ là thấy bạn hơi ồn ào." 😒',
+    title: 'Node 1 - Chia việc',
+    story: 'Nhóm cần chốt công việc vì hạn nộp còn 5 ngày.',
+    dialogue: '"Cần rõ ràng: màn hình nào, API nào, ai test?"',
     mood: 'tsun',
     backgroundAsset: 'assets/backgrounds/summer_intro.svg',
     choices: [
       StoryChoice(
-        text: 'Nhắn tin cho Alice tối nay',
+        text: 'Lập checklist rõ ràng',
         courageDelta: 1,
         nextNodeId: 3,
       ),
       StoryChoice(
-        text: 'Hẹn Alice đi ăn vào cuối tuần',
+        text: 'Để tối mai tính tiếp',
         courageDelta: 1,
         nextNodeId: 10,
       ),
@@ -94,75 +94,75 @@ const Map<int, StoryNode> storyNodes = {
   ),
   3: StoryNode(
     id: 3,
-    title: 'Node 3 - Nhắn Tin',
-    story: 'Bạn gửi tin nhắn đầu tiên cho Alice.',
-    dialogue: '"Tôi không rảnh đâu... nhưng trả lời bạn một chút cũng được."',
+    title: 'Node 3 - Bắt đầu chạy',
+    story: 'Bạn tạo project và bắt đầu ghép các màn hình.',
+    dialogue: '"Build chạy rồi, giờ cần xử lý bug layout."',
     mood: 'tsun',
     backgroundAsset: 'assets/backgrounds/chat_evening.svg',
     choices: [
-      StoryChoice(text: 'Nhắn tin mỗi ngày', affectionDelta: 1, nextNodeId: 7),
-      StoryChoice(text: 'Đợi Alice nhắn trước', nextNodeId: 8),
+      StoryChoice(text: 'Cập nhật tiến độ liên tục', affectionDelta: 1, nextNodeId: 7),
+      StoryChoice(text: 'Làm xong rồi mới báo', nextNodeId: 8),
     ],
   ),
   7: StoryNode(
     id: 7,
-    title: 'Node 7 - Gần Nhau',
-    story: 'Không khí giữa hai người bắt đầu dễ chịu hơn.',
+    title: 'Node 7 - Nhóm vận hành tốt',
+    story: 'Mọi thứ bắt đầu vào nếp, task được đóng đều.',
     dialogue:
-        '"Ở đây... cũng không tệ lắm. Ít nhất là... có người nói chuyện."',
+        '"Nhóm mình đang vào guồng, cứ giữ nhịp này là ổn."',
     mood: 'dere',
     backgroundAsset: 'assets/backgrounds/close_moment.svg',
     choices: [
       StoryChoice(
-        text: 'Có tôi mà',
+        text: 'Chốt thêm buổi test chung',
         affectionDelta: 2,
         courageDelta: 1,
         nextNodeId: 9,
       ),
-      StoryChoice(text: 'Ừ, cũng bình thường thôi', nextNodeId: 8),
+      StoryChoice(text: 'Kệ, để tự chạy', nextNodeId: 8),
     ],
   ),
   8: StoryNode(
     id: 8,
-    title: 'Node 8 - Khoảng Cách',
+    title: 'Node 8 - Lệch nhịp',
     story:
-        'Hai người vẫn nói chuyện, nhưng cả hai đều giữ một khoảng cách an toàn.',
-    dialogue: '"Tôi vẫn ổn. Bạn không cần phải lo cho tôi đâu."',
+        'Nhóm vẫn làm, nhưng bắt đầu rời rạc và không rõ ai đang gặp vấn đề gì.',
+    dialogue: '"Có bug thì cứ tạo issue, đừng để sát deadline mới sửa."',
     mood: 'tsun',
     backgroundAsset: 'assets/backgrounds/chat_evening.svg',
     choices: [
-      StoryChoice(text: 'Chủ động hẹn gặp', courageDelta: 1, nextNodeId: 10),
-      StoryChoice(text: 'Giữ nhịp độ hiện tại', nextNodeId: 13),
+      StoryChoice(text: 'Họp gấp 30 phút để đồng bộ', courageDelta: 1, nextNodeId: 10),
+      StoryChoice(text: 'Kệ nó, ai xong gì thì nộp', nextNodeId: 13),
     ],
   ),
   9: StoryNode(
     id: 9,
-    title: 'Node 9 - Tiến Thêm Một Bước',
-    story: 'Bạn cảm nhận được Alice đang mở lòng hơn với bạn.',
+    title: 'Node 9 - Tăng tốc',
+    story: 'Nhóm đẩy nhanh tiến độ, tinh thần hợp tác tốt hơn.',
     dialogue:
-        '"Đừng tưởng là tôi cần bạn nhé... chỉ là nói chuyện với bạn dễ chịu thôi." 😳',
+        '"Nếu chốt xong logic tối nay, mai mình test được hết."',
     mood: 'dere',
     backgroundAsset: 'assets/backgrounds/close_moment.svg',
     choices: [
-      StoryChoice(text: 'Rủ Alice đi ăn', courageDelta: 1, nextNodeId: 10),
+      StoryChoice(text: 'Chốt ngay buổi fix lỗi', courageDelta: 1, nextNodeId: 10),
     ],
   ),
   10: StoryNode(
     id: 10,
-    title: 'Node 10 - Đi Chơi',
-    story: 'Hai bạn đi ăn. Alice cười rất nhiều trong buổi hẹn.',
+    title: 'Node 10 - Gặp mặt team',
+    story: 'Cả nhóm ngồi lại ở thư viện để chốt màn hình cuối.',
     dialogue:
-        '"Đừng nghĩ là tôi thích đi với bạn nhé! Chỉ là... hôm nay rảnh thôi!"',
+        '"Phần giao diện ổn rồi, cần đảm bảo điều hướng không lỗi nữa."',
     mood: 'tsun',
     backgroundAsset: 'assets/backgrounds/date_night.svg',
     choices: [
       StoryChoice(
-        text: 'Ừ, tôi cũng không thích đâu',
+        text: 'Thêm kiểm thử thủ công',
         affectionDelta: 2,
         nextNodeId: 12,
       ),
       StoryChoice(
-        text: 'Tôi thích đi với cậu',
+        text: 'Thêm test case nhanh',
         courageDelta: 1,
         nextNodeId: 12,
       ),
@@ -170,54 +170,54 @@ const Map<int, StoryNode> storyNodes = {
   ),
   12: StoryNode(
     id: 12,
-    title: 'Node 12 - Dấu Hiệu Rõ Ràng',
+    title: 'Node 12 - Demo thử',
     story:
-        'Alice nhớ bạn thích ăn gì và chờ bạn tan học. Nhưng cô ấy vẫn phủ nhận.',
-    dialogue: '"Đừng hiểu lầm nhé, tiện đường thôi!"',
+        'Buổi demo thử đầu tiên chạy được, nhưng vẫn còn lỗi nhỏ.',
+    dialogue: '"Còn 1-2 bug nhỏ, fix kịp là bài này rất ổn."',
     mood: 'dere',
     backgroundAsset: 'assets/backgrounds/close_moment.svg',
     choices: [
-      StoryChoice(text: 'Quan tâm lại', affectionDelta: 2, nextNodeId: 14),
-      StoryChoice(text: 'Giữ khoảng cách', nextNodeId: 13),
+      StoryChoice(text: 'Fix ngay trong đêm', affectionDelta: 2, nextNodeId: 14),
+      StoryChoice(text: 'Để mai tính', nextNodeId: 13),
     ],
   ),
   13: StoryNode(
     id: 13,
-    title: 'Node 13 - Nhịp Chậm',
-    story: 'Mọi thứ giữ ở mức an toàn. Không ai vượt qua giới hạn.',
-    dialogue: '"Chỉ là bạn thôi nhé, đừng hiểu lầm."',
+    title: 'Node 13 - Chạm deadline',
+    story: 'Nhóm vẫn chạy được app, nhưng thiếu độ ổn định.',
+    dialogue: '"Nếu không xử lý tiếp thì dễ rớt điểm phần demo."',
     mood: 'tsun',
     backgroundAsset: 'assets/backgrounds/chat_evening.svg',
     choices: [
-      StoryChoice(text: 'Chấp nhận như vậy', nextNodeId: endingCheckNodeId),
-      StoryChoice(text: 'Dần xa nhau', nextNodeId: lostNodeId),
+      StoryChoice(text: 'Vẫn nộp bản hiện tại', nextNodeId: endingCheckNodeId),
+      StoryChoice(text: 'Tạm dừng dự án', nextNodeId: lostNodeId),
     ],
   ),
   14: StoryNode(
     id: 14,
-    title: 'Node 14 - Cao Trào',
+    title: 'Node 14 - Nước rút',
     story:
-        'Alice nhìn đi chỗ khác rồi nói: "Có thể... tôi sẽ về nước sớm." Giọng cô ấy hơi run.',
-    dialogue: '"Cũng không liên quan đến bạn đâu."',
+        'Còn 1 đêm trước hạn nộp, cả nhóm phải quyết định cách đóng gói bản cuối.',
+    dialogue: '"Chốt phương án ngay bây giờ, tránh sửa lại phút cuối."',
     mood: 'tsun',
     backgroundAsset: 'assets/backgrounds/farewell_station.svg',
     choices: [
-      StoryChoice(text: 'Liên quan chứ', courageDelta: 2, nextNodeId: 15),
-      StoryChoice(text: 'Ừ, vậy à...', nextNodeId: 16),
+      StoryChoice(text: 'Làm thêm để bản nộp thật chi tiết', courageDelta: 2, nextNodeId: 15),
+      StoryChoice(text: 'Nộp cơ bản cho kịp hạn', nextNodeId: 16),
     ],
   ),
   15: StoryNode(
     id: 15,
-    title: 'Node 15 - Thổ Lộ',
+    title: 'Node 15 - Bản nộp hoàn chỉnh',
     story:
-        'Bạn nói ra cảm xúc của mình. Alice đỏ mặt và mất bình tĩnh trong vài giây.',
+        'Nhóm đã fix lỗi quan trọng, giao diện rõ ràng và demo mượt.',
     dialogue:
-        '"C-Cậu nói cái gì vậy chứ...! Tôi đâu có... thích cậu... nhưng mà... nếu là cậu thì... cũng được."',
+        '"OK, version này đủ tự tin để lên nộp rồi!"',
     mood: 'dere',
     backgroundAsset: 'assets/backgrounds/farewell_station.svg',
     choices: [
       StoryChoice(
-        text: 'Nắm lấy tay Alice',
+        text: 'Bấm submit',
         affectionDelta: 1,
         nextNodeId: endingCheckNodeId,
       ),
@@ -225,13 +225,13 @@ const Map<int, StoryNode> storyNodes = {
   ),
   16: StoryNode(
     id: 16,
-    title: 'Node 16 - Không Nói',
-    story: 'Bạn im lặng. Alice cười nhẹ, nhưng không nhìn bạn nữa.',
-    dialogue: '"Ừ... vậy thì tốt."',
+    title: 'Node 16 - Bản nộp an toàn',
+    story: 'Nhóm chọn nộp bản cơ bản, dù chạy ổn nhưng ít điểm nhấn.',
+    dialogue: '"Vẫn qua môn, nhưng tiếc vì chưa đẩy hết sức."',
     mood: 'tsun',
     backgroundAsset: 'assets/backgrounds/farewell_station.svg',
     choices: [
-      StoryChoice(text: 'Kết thúc câu chuyện', nextNodeId: endingCheckNodeId),
+      StoryChoice(text: 'Kết thúc dự án', nextNodeId: endingCheckNodeId),
     ],
   ),
 };
@@ -239,26 +239,26 @@ const Map<int, StoryNode> storyNodes = {
 EndingResult resolveEnding({required int affection, required int courage}) {
   if (affection >= 5 && courage >= 4) {
     return const EndingResult(
-      title: 'Ending 1 - Happy Ending',
+      title: 'Ending 1 - Demo xuất sắc',
       story:
-          'Alice vẫn tsundere: "Đừng nghĩ là tôi sẽ nhớ cậu đâu nhé!" Nhưng cô ấy vẫn nhắn tin mỗi ngày và giữ liên lạc sau khi về nước. "...nhưng mà đừng biến mất đấy."',
+          'Nhóm nộp bản ổn định, giao diện đẹp, demo trọn vẹn. Thầy đánh giá cao khả năng phối hợp và quy trình làm việc.',
       backgroundAsset: 'assets/backgrounds/happy.svg',
     );
   }
 
   if (affection >= 5 && courage < 4) {
     return const EndingResult(
-      title: 'Ending 2 - Tiếc Nuối',
+      title: 'Ending 2 - Khá tốt nhưng còn tiếc',
       story:
-          'Alice rời đi. Tin nhắn cuối cùng là: "Tôi ghét cậu." "...vì cậu không nói gì cả."',
+          'Nhóm nộp đủ tính năng chính nhưng thiếu độ chau chuốt. Kết quả ổn, nhưng vẫn có thể tốt hơn nếu quyết liệt hơn.',
       backgroundAsset: 'assets/backgrounds/regret.svg',
     );
   }
 
   return const EndingResult(
-    title: 'Ending 3 - Bạn Bè',
+    title: 'Ending 3 - Qua môn ổn định',
     story:
-        'Alice vẫn nói: "Chỉ là bạn thôi nhé, đừng hiểu lầm!" Cả hai giữ một kỷ niệm đẹp nhưng không đi xa hơn.',
+        'Dự án đạt mức cơ bản và qua môn. Nhóm rút ra bài học về chia việc và quản lý thời gian cho môn đa nền tảng.',
     backgroundAsset: 'assets/backgrounds/friend.svg',
   );
 }

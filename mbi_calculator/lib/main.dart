@@ -15,10 +15,10 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF1F7A8C),
+          seedColor: const Color(0xFF1976D2),
           brightness: Brightness.light,
         ),
-        scaffoldBackgroundColor: const Color(0xFFF4F7FB),
+        scaffoldBackgroundColor: Colors.white,
         textTheme: const TextTheme(
           bodyMedium: TextStyle(fontSize: 16, height: 1.4),
         ),
@@ -100,7 +100,7 @@ class _BmiHomePageState extends State<BmiHomePage> {
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF0F2942),
+                  color: const Color(0xFF1F2937),
                 ),
               ),
               const SizedBox(height: 8),
@@ -108,7 +108,7 @@ class _BmiHomePageState extends State<BmiHomePage> {
                 'Nhập chiều cao và cân nặng để tính chỉ số BMI.',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: const Color(0xFF5A6B7D),
+                  color: const Color(0xFF4B5563),
                 ),
               ),
               const SizedBox(height: 24),
@@ -157,15 +157,11 @@ class _BmiHomePageState extends State<BmiHomePage> {
                         width: double.infinity,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF1F7A8C), Color(0xFF2D9CDB)],
-                          ),
+                          color: const Color(0xFF1976D2),
                           borderRadius: BorderRadius.circular(18),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(
-                                0xFF1F7A8C,
-                              ).withValues(alpha: 0.25),
+                              color: const Color(0xFF1976D2).withValues(alpha: 0.22),
                               blurRadius: 18,
                               offset: const Offset(0, 10),
                             ),
@@ -198,7 +194,7 @@ class _BmiHomePageState extends State<BmiHomePage> {
                             style: Theme.of(context).textTheme.headlineSmall
                                 ?.copyWith(
                                   fontWeight: FontWeight.bold,
-                                  color: const Color(0xFF0F2942),
+                                  color: const Color(0xFF1F2937),
                                 ),
                           ),
                           const SizedBox(height: 8),
@@ -232,7 +228,7 @@ class _SectionCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE4EAF1)),
+        border: Border.all(color: const Color(0xFFE5E7EB)),
         boxShadow: const [
           BoxShadow(
             color: Color(0x12000000),
@@ -248,7 +244,7 @@ class _SectionCard extends StatelessWidget {
             title,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w700,
-              color: const Color(0xFF0F2942),
+              color: const Color(0xFF1F2937),
             ),
           ),
           const SizedBox(height: 12),
@@ -281,9 +277,9 @@ class _MetricCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFD),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE4EAF1)),
+        border: Border.all(color: const Color(0xFFE5E7EB)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -291,7 +287,7 @@ class _MetricCard extends StatelessWidget {
           Text(
             label,
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: const Color(0xFF35506A),
+              color: const Color(0xFF374151),
               fontWeight: FontWeight.w600,
             ),
           ),

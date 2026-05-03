@@ -38,46 +38,45 @@ class _QuizPageState extends State<QuizPage> {
   final List<QuizQuestion> _questions = const [
     QuizQuestion(
       question:
-          'Ngôn ngữ Dart được phát triển chủ yếu để xây dựng ứng dụng Flutter.',
+          'Flutter cho phép build app chạy trên Android, iOS, web và desktop.',
+      answer: true,
+    ),
+    QuizQuestion(
+      question: 'React Native dùng Java/Kotlin để viết UI chính.',
+      answer: false,
+    ),
+    QuizQuestion(
+      question: 'API là giao diện giúp các hệ thống giao tiếp với nhau.',
+      answer: true,
+    ),
+    QuizQuestion(
+      question: 'Git chỉ dùng để lưu code ở máy local, không có lịch sử commit.',
+      answer: false,
+    ),
+    QuizQuestion(
+      question: 'Firebase có thể cung cấp Authentication và Cloud Firestore.',
+      answer: true,
+    ),
+    QuizQuestion(
+      question: 'HTTP status 200 nghĩa là request thành công.',
+      answer: true,
+    ),
+    QuizQuestion(
+      question: 'REST API luôn bắt buộc trả về dữ liệu dạng XML, không dùng JSON.',
+      answer: false,
+    ),
+    QuizQuestion(
+      question: 'CI/CD giúp tự động hóa build, test và deploy.',
       answer: true,
     ),
     QuizQuestion(
       question:
-          'Python là ngôn ngữ lập trình biên dịch hoàn toàn trước khi chạy.',
-      answer: false,
-    ),
-    QuizQuestion(
-      question: 'Java hỗ trợ lập trình hướng đối tượng.',
-      answer: true,
-    ),
-    QuizQuestion(
-      question: 'C++ không cho phép sử dụng con trỏ.',
-      answer: false,
-    ),
-    QuizQuestion(
-      question: 'JavaScript thường được dùng để phát triển giao diện web.',
-      answer: true,
-    ),
-    QuizQuestion(
-      question: 'Kotlin là ngôn ngữ chính thức được Google hỗ trợ cho Android.',
-      answer: true,
-    ),
-    QuizQuestion(
-      question: 'Swift là ngôn ngữ do Microsoft tạo ra để viết ứng dụng iOS.',
-      answer: false,
-    ),
-    QuizQuestion(
-      question:
-          'C là ngôn ngữ bậc cao hoàn toàn không liên quan đến hệ điều hành.',
-      answer: false,
-    ),
-    QuizQuestion(
-      question: 'TypeScript là JavaScript có bổ sung hệ thống kiểu dữ liệu.',
+          'Trong kiến trúc client-server, frontend thường đảm nhiệm phần giao diện.',
       answer: true,
     ),
     QuizQuestion(
       question:
-          'Rust được thiết kế với mục tiêu tăng an toàn bộ nhớ và hiệu năng.',
+          'Responsive UI là thiết kế giao diện thích ứng với nhiều kích thước màn hình.',
       answer: true,
     ),
   ];

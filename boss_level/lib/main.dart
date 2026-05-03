@@ -15,7 +15,8 @@ class BossLevelApp extends StatelessWidget {
     return MaterialApp(
       title: 'Boss Level',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2B6CB0)),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6D28D9)),
+        scaffoldBackgroundColor: const Color(0xFFF5F3FF),
         useMaterial3: true,
       ),
       home: const StoryGamePage(),
@@ -75,7 +76,11 @@ class _StoryGamePageState extends State<StoryGamePage> {
         'assets/backgrounds/summer_intro.svg';
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Boss Level - Interactive Story')),
+      appBar: AppBar(
+        title: const Text('Boss Level - Câu chuyện nhóm dự án'),
+        backgroundColor: const Color(0xFF5B21B6),
+        foregroundColor: Colors.white,
+      ),
       body: Stack(
         children: [
           Positioned.fill(
@@ -106,7 +111,7 @@ class _StoryGamePageState extends State<StoryGamePage> {
                       onRestart: _restartGame,
                     )
                   : node == null
-                  ? const Center(child: Text('Khong tim thay node truyen.'))
+                  ? const Center(child: Text('Không tìm thấy node truyện.'))
                   : _StoryNodeView(
                       node: node,
                       affection: _affection,
@@ -137,22 +142,23 @@ class _StoryNodeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color moodColor = node.mood == 'dere'
-        ? const Color(0xFFB83280)
-        : const Color(0xFF2C5282);
+        ? const Color(0xFFBE185D)
+        : const Color(0xFF4C1D95);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Card(
           elevation: 0,
-          color: Colors.white.withValues(alpha: 0.58),
+          color: Colors.white.withValues(alpha: 0.82),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Row(
               children: [
                 Expanded(
                   child: Text(
-                    'Affection: $affection   Courage: $courage',
+                    'Hợp tác: $affection   Chủ động: $courage',
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
@@ -166,7 +172,7 @@ class _StoryNodeView extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    'Mood: ${node.mood}',
+                    'Mood: ${node.mood == 'dere' ? 'Cởi mở' : 'Căng thẳng'}',
                     style: TextStyle(
                       color: moodColor,
                       fontWeight: FontWeight.bold,
@@ -181,7 +187,8 @@ class _StoryNodeView extends StatelessWidget {
         Expanded(
           child: Card(
             elevation: 0,
-            color: Colors.white.withValues(alpha: 0.56),
+            color: Colors.white.withValues(alpha: 0.86),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             child: Padding(
               padding: const EdgeInsets.all(18),
               child: Column(
@@ -205,7 +212,7 @@ class _StoryNodeView extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(
-                      'Alice: ${node.dialogue}',
+                      'Linh: ${node.dialogue}',
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ),
@@ -217,6 +224,13 @@ class _StoryNodeView extends StatelessWidget {
                         width: double.infinity,
                         child: ElevatedButton(
                           onPressed: () => onChoiceTap(choice),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF7C3AED),
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             child: Text(choice.text),
@@ -252,7 +266,8 @@ class _EndingView extends StatelessWidget {
     return Center(
       child: Card(
         elevation: 0,
-        color: Colors.white.withValues(alpha: 0.56),
+        color: Colors.white.withValues(alpha: 0.9),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
@@ -269,11 +284,15 @@ class _EndingView extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 16),
-              Text('Tong Affection: $affection | Tong Courage: $courage'),
+              Text('Tổng Hợp tác: $affection | Tổng Chủ động: $courage'),
               const SizedBox(height: 16),
               ElevatedButton(
                 onPressed: onRestart,
-                child: const Text('Choi Lai'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF6D28D9),
+                  foregroundColor: Colors.white,
+                ),
+                child: const Text('Chơi lại'),
               ),
             ],
           ),

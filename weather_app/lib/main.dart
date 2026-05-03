@@ -8,11 +8,18 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       home: WeatherScreen(),
       debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF4C1D95)),
+        scaffoldBackgroundColor: const Color(0xFFF5F3FF),
+      ),
     );
   }
 }
@@ -186,9 +193,13 @@ class _WeatherScreenState extends State<WeatherScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Weather App")),
+      appBar: AppBar(
+        title: const Text("Weather App"),
+        backgroundColor: const Color(0xFF5B21B6),
+        foregroundColor: Colors.white,
+      ),
       body: Padding(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: Column(
           children: [
             RawAutocomplete<String>(
@@ -227,7 +238,11 @@ class _WeatherScreenState extends State<WeatherScreen> {
                       },
                       decoration: InputDecoration(
                         labelText: "Nhập thành phố: ",
-                        border: OutlineInputBorder(),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        filled: true,
+                        fillColor: Colors.white,
                         suffixIcon: isLoading
                             ? const Padding(
                                 padding: EdgeInsets.all(12),
@@ -275,27 +290,41 @@ class _WeatherScreenState extends State<WeatherScreen> {
                   },
             ),
 
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
 
             ElevatedButton(
               onPressed: isLoading ? null : getWeather,
-              child: Text("Xem thời tiết"),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF7C3AED),
+                foregroundColor: Colors.white,
+              ),
+              child: const Text("Xem thời tiết"),
             ),
 
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
 
-            if (isLoading) CircularProgressIndicator(),
+            if (isLoading)
+              const CircularProgressIndicator(color: Color(0xFF7C3AED)),
 
             if (!isLoading && cityName.isNotEmpty)
               Column(
                 children: [
-                  Text("📍 $cityName", style: TextStyle(fontSize: 22)),
+                  Text(
+                    "📍 $cityName",
+                    style: const TextStyle(fontSize: 22, color: Color(0xFF3B0764)),
+                  ),
 
                   if (iconUrl.isNotEmpty) Image.network(iconUrl, width: 100),
 
-                  Text("🌡️ $temp", style: TextStyle(fontSize: 26)),
+                  Text(
+                    "🌡️ $temp",
+                    style: const TextStyle(fontSize: 26, color: Color(0xFF5B21B6)),
+                  ),
 
-                  Text(desc, style: TextStyle(fontSize: 18)),
+                  Text(
+                    desc,
+                    style: const TextStyle(fontSize: 18, color: Color(0xFF6D28D9)),
+                  ),
                 ],
               ),
           ],

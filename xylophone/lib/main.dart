@@ -31,18 +31,21 @@ class XylophoneApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _buildKey(color: Colors.red, noteNumber: 1),
-            _buildKey(color: Colors.orange, noteNumber: 2),
-            _buildKey(color: Colors.yellow, noteNumber: 3),
-            _buildKey(color: Colors.green, noteNumber: 4),
-            _buildKey(color: Colors.teal, noteNumber: 5),
-            _buildKey(color: Colors.blue, noteNumber: 6),
-            _buildKey(color: Colors.purple, noteNumber: 7),
-          ],
+      home: Scaffold(
+        backgroundColor: const Color(0xFFF8FAFC),
+        body: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _buildKey(color: const Color(0xFFE0F2FE), noteNumber: 1),
+              _buildKey(color: const Color(0xFFBAE6FD), noteNumber: 2),
+              _buildKey(color: const Color(0xFF7DD3FC), noteNumber: 3),
+              _buildKey(color: const Color(0xFF38BDF8), noteNumber: 4),
+              _buildKey(color: const Color(0xFF0EA5E9), noteNumber: 5),
+              _buildKey(color: const Color(0xFF0284C7), noteNumber: 6),
+              _buildKey(color: const Color(0xFF0369A1), noteNumber: 7),
+            ],
+          ),
         ),
       ),
     );
